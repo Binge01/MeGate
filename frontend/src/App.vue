@@ -15,6 +15,10 @@
             <TeamOutlined />
             <span>分组管理</span>
           </a-menu-item>
+          <a-menu-item key="/admins">
+            <UserOutlined />
+            <span>系统用户</span>
+          </a-menu-item>
           <a-menu-item key="/bindings">
             <SafetyOutlined />
             <span>设备绑定</span>
@@ -70,6 +74,7 @@ import {
   MenuUnfoldOutlined,
   DownOutlined,
   TeamOutlined,
+  UserOutlined,
 } from '@ant-design/icons-vue'
 
 const route = useRoute()

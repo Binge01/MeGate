@@ -69,6 +69,7 @@ func main() {
 
 	groupsH := &handlers.GroupsHandler{DB: db}
 	firewallH := &handlers.FirewallHandler{DB: db}
+	adminsH := &handlers.AdminsHandler{DB: db}
 
 	r.POST("/api/auth/login", authH.Login)
 
@@ -87,6 +88,12 @@ func main() {
 		api.POST("/firewall/start", firewallH.Start)
 		api.POST("/firewall/stop", firewallH.Stop)
 		api.POST("/firewall/restart", firewallH.Restart)
+
+		api.GET("/admins", adminsH.List)
+		api.POST("/admins", adminsH.Create)
+		api.PUT("/admins/:id", adminsH.Update)
+		api.DELETE("/admins/:id", adminsH.Delete)
+		api.PUT("/admins/password", adminsH.ChangePassword)
 
 		api.GET("/bindings", bindingH.List)
 		api.GET("/bindings/:id", bindingH.Get)

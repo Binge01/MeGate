@@ -22,6 +22,11 @@ const routes = [
     component: () => import('../views/Groups.vue'),
   },
   {
+    path: '/admins',
+    name: 'Admins',
+    component: () => import('../views/Admins.vue'),
+  },
+  {
     path: '/bindings',
     name: 'Bindings',
     component: () => import('../views/Bindings.vue'),
